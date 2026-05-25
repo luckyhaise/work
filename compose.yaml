@@ -1,0 +1,17 @@
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: production_postgres
+    restart: always 
+    environment: 
+      POSTGRES_USER: ${POSTGRES_USER} 
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ai_transcription
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+volumes:  
+  postgres_prod_data:
+
+    

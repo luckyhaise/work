@@ -9,7 +9,7 @@ GROQ_API_KEY = settings.GROQ_API_KEY
 
 URL = "https://api.groq.com/openai/v1/audio/transcriptions"
 
-
+timeout = httpx.Timeout(**settings.groq_timeout)
 async def transcribe(file):
     if file == None :
         fil= Path(__file__).resolve().parents[2] / "storage" 
@@ -27,7 +27,7 @@ async def transcribe(file):
     async with httpx.AsyncClient() as client:
 
     
-     response = await client.post(url=URL,files=files,data=data,headers= header )
+     response = await client.post(timeout=httpx.Timeout(timeout=timeout),url=URL,files=files,data=data,headers= header )
         
      if response.status_code == 200:
                 result = response.json()

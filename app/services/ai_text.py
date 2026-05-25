@@ -16,7 +16,10 @@ header= {
 async def ai_text(text:str):
      
     prompt = f"""
-Return ONLY valid JSON.
+Return ONLY a valid JSON object. Do not include any conversational text or markdown formatting (like ```json).
+
+If no action items are found, set the "action_items" array to an empty list [].
+
 
 Format:
 {{
@@ -43,9 +46,9 @@ Transcript:
     async with AsyncClient() as client:
         response = await client.post(url=URL,headers=header,json=payload)
         if response.status_code == 200:
-            print(response.json())
+            summerized_text = response.json()["candidates"][0]["content"]["parts"][0]["text"]
         else:
             print(f"Your request failed status code {response.status_code}")
             print(f"Details: {response.text}")
         
-    
+    return summerized_text
